@@ -1,39 +1,64 @@
 # SpendWise – MERN Expense Manager
 
-A modern, full-stack expense management application built using the MERN stack. SpendWise helps users track income and expenses, manage transactions, monitor spending patterns, and understand their financial activity through an interactive dashboard.
+## 1. Project Name and Description
 
-## Features
+SpendWise is a personal expense management application developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js).
 
-- **Dashboard:** View total balance, income, expenses, and recent financial activity.
-- **Transaction Management:** Add, edit, and delete income and expense transactions.
-- **Interactive Analytics:** Visualize financial activity through charts and category-wise breakdowns.
-- **Search Transactions:** Quickly find transactions by title.
-- **Filtering:** Filter transactions by type, category, and month.
-- **Notifications:** Receive in-app notifications when transactions are added, updated, or deleted.
-- **Responsive Interface:** Clean and modern interface designed for different screen sizes.
-- **MongoDB Integration:** Store and retrieve transaction data from a database.
+The application helps users manage income and expenses through a modern dashboard. It provides transaction management, financial summaries, spending analytics, and category-wise expense tracking.
 
-## Technologies Used
+## 2. Features and Functionality
 
-### Frontend
+- **Dashboard:** Displays total balance, income, expenses, and recent transactions.
+- **Transaction Management:** Add, edit, and delete income and expense records.
+- **Expense Analytics:** Interactive charts to understand financial activity.
+- **Category Breakdown:** View spending across different categories.
+- **Search:** Search transactions by title.
+- **Filters:** Filter transactions by type, category, and month.
+- **Notifications:** In-app notifications for transaction-related activities.
+- **Responsive UI:** Modern interface designed for different screen sizes.
+- **Database Integration:** Store and retrieve transaction records using MongoDB.
+
+## 3. Technologies Used
+
+**Frontend**
+
 - React.js
 - Vite
+- JavaScript
+- CSS
 - Axios
 - Recharts
 - Lucide React
-- CSS
 
-### Backend
+**Backend**
+
 - Node.js
 - Express.js
-- MongoDB
 - Mongoose
-- dotenv
+- REST APIs
 - CORS
+- dotenv
 
-## Application Architecture
+**Database**
+
+- MongoDB
+
+**Development Tools**
+
+- Visual Studio Code
+- Git and GitHub
+- Code0 (planned for code review and debugging)
+
+## 4. Application Architecture
 
 SpendWise follows a client-server architecture.
+
+- **Frontend:** React manages the dashboard, forms, charts, and user interactions.
+- **Backend:** Express.js and Node.js handle API requests, validation, and application logic.
+- **Database:** MongoDB stores transaction records, while Mongoose manages database operations.
+- **Communication:** Axios connects the frontend with backend REST APIs.
+
+### Project Structure
 
 ```text
 SpendWise/
@@ -41,66 +66,50 @@ SpendWise/
 ├── client/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── TransactionModal.jsx
-│   │   │   └── TransactionTable.jsx
 │   │   ├── utils/
-│   │   │   └── format.js
 │   │   ├── App.jsx
 │   │   └── main.jsx
+│   ├── .env.example
 │   └── package.json
 │
 ├── server/
 │   ├── models/
-│   │   └── Transaction.js
 │   ├── routes/
-│   │   └── transactions.js
 │   ├── middleware/
-│   │   └── errorMiddleware.js
 │   ├── server.js
+│   ├── .env.example
 │   └── package.json
 │
+├── screenshots/
 ├── package.json
+├── .gitignore
 └── README.md
 ```
 
-### How It Works
-
-1. The user interacts with the React frontend.
-2. Axios sends HTTP requests to the Express backend.
-3. Express processes requests and communicates with MongoDB through Mongoose.
-4. MongoDB stores transaction information.
-5. The backend returns the requested data to the frontend.
-6. React updates the dashboard and transaction list.
-
-## Installation and Setup
+## 5. Setup and Installation Instructions
 
 ### Prerequisites
 
-Make sure you have installed:
-
 - Node.js and npm
-- MongoDB Community Server
+- MongoDB
 - Git
-- Visual Studio Code (recommended)
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd spendwise-expense-manager
+git clone https://github.com/yharsh04/spendwise.git
+cd spendwise
 ```
 
-### 2. Install Dependencies
-
-Run this command from the project root:
+### Step 2: Install Dependencies
 
 ```bash
 npm run install:all
 ```
 
-### 3. Configure Environment Variables
+### Step 3: Configure Environment Variables
 
-Create a `.env` file inside the `server` directory:
+Create `server/.env`:
 
 ```env
 PORT=5000
@@ -108,123 +117,115 @@ MONGODB_URI=mongodb://127.0.0.1:27017/spendwise
 CLIENT_ORIGIN=http://localhost:5173
 ```
 
-Create another `.env` file inside the `client` directory:
+Create `client/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Make sure MongoDB is running before starting the application.
+Ensure MongoDB is running before starting the application.
 
-### 4. Run the Application
+## 6. Instructions to Run the Application
 
-From the project root, execute:
+From the project root directory:
 
 ```bash
 npm run dev
 ```
 
-The application will run at:
+This starts both the frontend and backend development servers.
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:5000
+- Frontend: [http://localhost:5173](http://localhost:5173)
+- Backend: [http://localhost:5000](http://localhost:5000)
 
-## API Endpoints
+### API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/transactions` | Retrieve transactions |
-| POST | `/api/transactions` | Create a transaction |
-| PUT | `/api/transactions/:id` | Update a transaction |
-| DELETE | `/api/transactions/:id` | Delete a transaction |
-| GET | `/api/summary` | Retrieve financial summary |
-| GET | `/api/health` | Check server health |
+| Method | Endpoint                | Description             |
+| ------ | ----------------------- | ----------------------- |
+| GET    | `/api/transactions`     | Fetch transactions      |
+| POST   | `/api/transactions`     | Create a transaction    |
+| PUT    | `/api/transactions/:id` | Update a transaction    |
+| DELETE | `/api/transactions/:id` | Delete a transaction    |
+| GET    | `/api/summary`          | Fetch financial summary |
+| GET    | `/api/health`           | Check server health     |
 
-## Testing
+## 7. Screenshots or a Short Demonstration
 
-The following major workflows should be tested:
+### Dashboard
+![SpendWise Dashboard](screenshots/dashboard.png)
 
-- Add a new income transaction.
-- Add a new expense transaction.
-- Edit an existing transaction.
-- Delete a transaction.
-- Verify that dashboard totals update correctly.
-- Search for transactions.
-- Apply transaction filters.
-- Refresh the application and verify database persistence.
-- Check notifications after adding, editing, and deleting transactions.
-- Verify that the application handles invalid inputs and API errors.
+### Add Transaction
+![Add Transaction](screenshots/add-transaction.png)
 
-## Screenshots and Demonstration
+### Transaction Management
+![Transaction Management](screenshots/transactions.png)
 
-Add screenshots of the working application in this section.
+### Notifications
+![Notifications](screenshots/notifications.png)
 
-Suggested screenshots:
 
-1. Main dashboard
-2. Add transaction form
-3. Transaction history
-4. Analytics and category breakdown
-5. Notification panel
+## **8. AI Development Experience – Code0**
 
-You can also add a short screen-recording or demonstration video link here.
+Code0 was used as an AI-assisted development tool during the development of SpendWise. It helped me understand the existing codebase, investigate development issues, explore possible solutions and improve application functionality. I used AI assistance to investigate problems and reviewed the suggested implementations to ensure that the application behaved as expected.
 
-## AI Development Experience – Code0
+**Experience with Code0**
 
-Code0 was used as an AI-assisted development tool during the development process.
+Working with Code0 helped me:
 
-The objective was to use AI assistance for understanding code, identifying issues, improving implementation, and reviewing the application while independently checking the generated changes.
+- Understand the existing repository and project structure.
+- Investigate React runtime errors.
+- Understand frontend and backend integration.
+- Explore component state management and event handling.
+- Investigate implementation issues and possible solutions.
+- Improve my debugging and development workflow.
 
-### Code0 Tasks
+An important learning experience was understanding that AI-generated code should not be accepted blindly. Changes need to be reviewed, tested and understood by the developer.
 
-Document the actual tasks performed using Code0:
 
-1. **[Task 1 – Actual task performed]**
-   - Problem: [Describe the issue or requirement.]
-   - Code0 assistance: [Explain how Code0 helped.]
-   - Verification: [Explain how the changes were checked.]
 
-2. **[Task 2 – Actual task performed]**
-   - Problem: [Describe the issue or requirement.]
-   - Code0 assistance: [Explain how Code0 helped.]
-   - Verification: [Explain how the changes were checked.]
+**9. Specific Tasks Where Code0 Was Used During Development**
 
-3. **[Task 3 – Actual task performed]**
-   - Problem: [Describe the issue or requirement.]
-   - Code0 assistance: [Explain how Code0 helped.]
-   - Verification: [Explain how the changes were checked.]
+**Task 1: Understanding the Project Structure**
+*Problem:* The application had separate frontend and backend directories, so I needed to understand how React components, Express routes, database models and API calls were connected.
+*Code0 Usage:* I used Code0 to inspect the repository structure and the relationships between files.
+*Outcome:* I better understood the architecture and could identify the relevant files when making changes.
 
-### What I Learned
+**Task 2: Debugging React Runtime Errors**
+*Problem:* `React is not defined` errors in `App.jsx`, `TransactionTable.jsx` and `TransactionModal.jsx` caused blank screens.
+*Code0 Usage:* I investigated the JSX rendering errors and examined component imports and related runtime issues.
+*Outcome:* I corrected the files by importing React properly, and the components rendered successfully.
 
-Using AI-assisted development helped me explore unfamiliar code, investigate errors, understand implementation choices, and improve my debugging workflow.
+**Task 3: Transaction Management and API Integration**
+*Problem:* The application needed to create, retrieve, edit and delete records while keeping the dashboard synchronized.
+*Code0 Usage:* I used Code0 to investigate the frontend-to-backend request flow, transaction operations and API implementation.
+*Outcome:* I better understood how React, Axios, Express routes, Mongoose and MongoDB work together to manage transaction data.
 
-I also reviewed and tested the changes rather than relying entirely on generated code. This helped me understand the application's frontend, backend, API communication, and database integration.
+**Task 4: Implementing Functional Notifications**
+*Problem:* The notification bell was only a visual element and did nothing when clicked.
+*Code0 Usage:* I explored component state management and event handling to make it functional.
+*Outcome:* I implemented a panel that opens from the bell icon and shows activity when transactions are added, updated or deleted.
 
-## Current Limitations
+**Task 5: Application Debugging and Functional Verification**
+*Problem:* Transaction operations, dashboard updates and database communication needed to be checked together.
+*Code0 Usage:* I used Code0-assisted investigation to review the implementation logic and find areas needing more verification.
+*Outcome:* I checked transactions, dashboard updates, notifications, API connectivity and MongoDB persistence through functional testing.Limitations
 
-- The application currently uses a single-user model without authentication.
-- Notifications are maintained in frontend state and are not persisted after a page refresh.
-- MongoDB must be available locally unless the database configuration is changed to use a hosted instance.
+- The current application follows a single-user model and does not include authentication.
+- Notifications are stored in frontend state and disappear after refreshing the page.
+- MongoDB is configured locally by default.
 
-## Future Improvements
+
+
+### Future Improvements
 
 - User authentication and individual accounts.
 - Persistent notifications.
 - Monthly budgets and spending limits.
 - Export transactions to CSV or PDF.
-- Recurring transactions.
-- Improved financial reports and analytics.
-
-## Author
-
-**Harsh Yadav**
-
-B.Tech – Computer Science and Engineering
-
-GitHub: [YOUR_GITHUB_PROFILE_URL]
-
-LinkedIn: [YOUR_LINKEDIN_PROFILE_URL]
+- Cloud database deployment.
 
 ---
 
-*SpendWise is a learning and development project built to demonstrate full-stack development using the MERN stack.*
+**Developed by Harsh Yadav**
+
+B.Tech – Computer Science and Engineering
